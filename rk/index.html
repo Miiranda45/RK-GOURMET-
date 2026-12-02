@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#233322">
+<meta name="description" content="Cardápio da RK Gourmet — cafeteria, confeitaria e almoço em Fazenda Rio Grande - PR.">
+<title>RK Gourmet · Cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Figtree:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="brand" href="#" data-top aria-label="RK Gourmet, voltar ao início">
+    <span class="mark">RK</span>
+    <span class="wordmark">RK <i>Gourmet</i></span>
+  </a>
+  <button class="bag" id="bagBtn" type="button" aria-label="Abrir minha seleção">
+    <svg><use href="#i-tray"/></svg>
+    <span class="bag-n" id="bagN">0</span>
+  </button>
+</header>
+
+<section class="hero" aria-label="Boas-vindas">
+  <svg class="moldings" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 300"><rect x="14" y="14" width="172" height="120"/><rect x="214" y="14" width="172" height="120"/><rect x="14" y="160" width="110" height="126"/><rect x="146" y="160" width="108" height="126"/><rect x="276" y="160" width="110" height="126"/></svg>
+  <div class="hero-text">
+    <p class="kicker">Cafeteria</p>
+    <h1 class="logo"><span class="rk">RK</span><span class="gm">Gourmet</span></h1>
+    <svg class="laurel" viewBox="0 0 160 28" aria-hidden="true"><use href="#o-laurel"/></svg>
+    <p class="lede" id="lede">Croissants artesanais, cafés especiais e confeitaria feita aqui, todos os dias.</p>
+    <p class="status" id="status"><span class="dot"></span><span id="statusTxt">Segunda a sábado · 9h às 18h</span></p>
+  </div>
+  <figure class="arch">
+    <img src="img/ambiente.jpg" alt="Salão da RK Gourmet: parede verde-oliva com molduras, letreiro da cafeteria e mesa posta com flores brancas" fetchpriority="high">
+  </figure>
+</section>
+
+<nav class="cats" id="cats" aria-label="Categorias do cardápio"></nav>
+
+<main id="menu"></main>
+
+<section class="howto" aria-label="Como funciona">
+  <div class="how-in">
+    <div class="how-step"><span class="how-n">1</span><p><b>Escolha</b> tocando no <span class="plus-inline" aria-label="mais">+</span> dos itens</p></div>
+    <div class="how-step"><span class="how-n">2</span><p><b>Acompanhe</b> o total na sua seleção</p></div>
+    <div class="how-step"><span class="how-n">3</span><p><b>Mostre</b> ao garçom quando ele vier à mesa</p></div>
+  </div>
+</section>
+
+<section class="review" aria-labelledby="revTitle">
+  <div class="review-card" id="review"></div>
+</section>
+
+<footer class="foot">
+  <div class="foot-logo"><span class="rk">RK</span><span class="gm">Gourmet</span></div>
+  <ul class="foot-list">
+    <li><svg><use href="#i-clock"/></svg><span id="footHours">Segunda a sábado · 9h às 18h</span></li>
+    <li><svg><use href="#i-pin"/></svg><a id="footMap" href="#" target="_blank" rel="noopener">Av. Brasil, 1686 · Fazenda Rio Grande - PR</a></li>
+    <li><svg><use href="#i-insta"/></svg><a id="footInsta" href="#" target="_blank" rel="noopener">@rkgourmet_</a></li>
+  </ul>
+  <p class="foot-note">Valores de referência. A conta é fechada pela nossa equipe.<br>Itens e preços de demonstração — edite em <code>js/data.js</code>.</p>
+</footer>
+
+<!-- barra da seleção -->
+<button class="dock" id="dock" type="button" hidden aria-label="Abrir minha seleção">
+  <span class="dock-th" id="dockTh"></span>
+  <span class="dock-tx"><b>Minha seleção</b><small id="dockN">0 itens</small></span>
+  <span class="dock-tot" id="dockTot">R$ 0,00</span>
+</button>
+
+<!-- camadas -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></section>
+<section class="sheet sel" id="sel" role="dialog" aria-modal="true" aria-labelledby="selTitle" hidden></section>
+<section class="show" id="show" role="dialog" aria-modal="true" aria-labelledby="showTitle" hidden></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ícones e artes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="o-laurel" viewBox="0 0 160 28"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M80 24C60 22 40 16 18 6"/><path d="M80 24c20-2 40-8 62-18"/></g><g fill="currentColor"><path d="M66 20.6c-3-4.5-8-5.8-11-5.2 2.2 3.8 7 5.8 11 5.2Z"/><path d="M56 17.3c-1.8-4.9-6.3-7-9.5-7 1.3 4.1 5.6 7 9.5 7Z"/><path d="M45 13c-1-5-5-7.8-8.4-8.2.8 4.3 4.6 7.6 8.4 8.2Z"/><path d="M34 8.6c-.2-4.8-3.6-8-6.8-8.6.1 4.3 3.2 8 6.8 8.6Z"/><path d="M60 19c-4.6-.2-7.8 2.6-8.8 5.3 4 .3 7.6-2 8.8-5.3Z"/><path d="M49 15.2c-4.6-.8-8.1 1.6-9.4 4.2 4 .7 7.8-1.2 9.4-4.2Z"/><path d="M38.5 10.7c-4.4-1.3-8.2.6-9.8 3 3.9 1.2 7.9-.3 9.8-3Z"/><path d="M94 20.6c3-4.5 8-5.8 11-5.2-2.2 3.8-7 5.8-11 5.2Z"/><path d="M104 17.3c1.8-4.9 6.3-7 9.5-7-1.3 4.1-5.6 7-9.5 7Z"/><path d="M115 13c1-5 5-7.8 8.4-8.2-.8 4.3-4.6 7.6-8.4 8.2Z"/><path d="M126 8.6c.2-4.8 3.6-8 6.8-8.6-.1 4.3-3.2 8-6.8 8.6Z"/><path d="M100 19c4.6-.2 7.8 2.6 8.8 5.3-4 .3-7.6-2-8.8-5.3Z"/><path d="M111 15.2c4.6-.8 8.1 1.6 9.4 4.2-4 .7-7.8-1.2-9.4-4.2Z"/><path d="M121.5 10.7c4.4-1.3 8.2.6 9.8 3-3.9 1.2-7.9-.3-9.8-3Z"/><circle cx="80" cy="24" r="2"/></g></symbol>
+
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M4 15.5h16M5 15.5a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 6.5v2M3 19h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="7.2" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7Z"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 7h4M10 11h4M10 15h2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15L6 16.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-google" viewBox="0 0 24 24"><path d="M20.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.4h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5Z" fill="#4285F4"/><path d="M12 21c2.4 0 4.5-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21Z" fill="#34A853"/><path d="M7 13.7a5.4 5.4 0 0 1 0-3.4V8H4a9 9 0 0 0 0 8l3-2.3Z" fill="#FBBC05"/><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3L18 5.4A9 9 0 0 0 4 8l3 2.3c.7-2.1 2.7-3.7 5-3.7Z" fill="#EA4335"/></symbol>
+
+    <symbol id="a-estrela" viewBox="0 0 64 64"><path d="M32 8l6.5 14.5L54 24l-11.6 10.6L45.6 50 32 42.3 18.4 50l3.2-15.4L10 24l15.5-1.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="a-cafe" viewBox="0 0 64 64"><path d="M14 26h30v12a13 13 0 0 1-13 13h-4a13 13 0 0 1-13-13V26Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M44 30h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 55h40" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M23 12c-2 3 2 5 0 8M30 10c-2 3 2 6 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-gelado" viewBox="0 0 64 64"><path d="M18 20h28l-4 34H22l-4-34Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 20h32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M35 20l5-12h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="24" y="30" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-12 27 33)"/><rect x="32" y="37" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(10 35 40)"/></symbol>
+    <symbol id="a-croissant" viewBox="0 0 64 64"><path d="M8 40c4-12 14-20 24-20s20 8 24 20c-4 3-8 2-10-1-4 3-9 4-14 4s-10-1-14-4c-2 3-6 4-10 1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 23c2 6 2 12 0 18M32 20v22M42 23c-2 6-2 12 0 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-bolo" viewBox="0 0 64 64"><path d="M10 50V32l40-12v30H10Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 40h40M10 32h40" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 11c1-3 3-4 5-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="a-prato" viewBox="0 0 64 64"><circle cx="32" cy="34" r="19" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="32" cy="34" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 14v12a3 3 0 0 0 6 0V14M9 14v40M58 14c-4 2-5 8-5 14h5v26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-caixa" viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7 18h50v8H7zM32 18v36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 18c-4-8-14-8-12-2 1 2 6 2 12 2Zm0 0c4-8 14-8 12-2-1 2-6 2-12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="a-morango" viewBox="0 0 64 64"><path d="M32 56C20 48 14 38 15 30c1-6 7-9 17-9s16 3 17 9c1 8-5 18-17 26Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 21l-4-7 8 4 4-8 4 8 8-4-4 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><circle cx="26" cy="32" r="1.3"/><circle cx="34" cy="30" r="1.3"/><circle cx="40" cy="36" r="1.3"/><circle cx="30" cy="40" r="1.3"/><circle cx="36" cy="45" r="1.3"/><circle cx="24" cy="39" r="1.3"/></g></symbol>
+    <symbol id="a-doce" viewBox="0 0 64 64"><path d="M18 36h28l-3 16H21l-3-16Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 36l-3-4M46 36l3-4M24 36l-1-5M40 36l1-5M32 36v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="28" cy="20" r="1.2"/><circle cx="35" cy="19" r="1.2"/><circle cx="37" cy="26" r="1.2"/><circle cx="29" cy="27" r="1.2"/></g></symbol>
+    <symbol id="a-cha" viewBox="0 0 64 64"><path d="M12 30h34v6a17 17 0 0 1-34 0v-6Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M46 33c6 0 8 3 8 6s-3 6-8 6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M29 30V14M29 14h-5v8h10v-8h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="a-suco" viewBox="0 0 64 64"><path d="M20 18h24l-3 38H23l-3-38Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21 30h22" stroke="currentColor" stroke-width="1.8"/><circle cx="44" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M44 8v16M36 16h16M38.5 10.5l11 11M49.5 10.5l-11 11" stroke="currentColor" stroke-width="1.2"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
